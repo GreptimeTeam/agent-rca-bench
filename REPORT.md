@@ -173,6 +173,14 @@ All infrastructure-node cases come from RCA100, so source and fault level are fu
 neither can be credited with the reversal. Every Graph run used the semantic interface, but four
 node cases are insufficient for a general explanation of the gap.
 
+A [node-case audit](artifacts/analysis/agent-rca-v34-node-case-audit.json), also made after the
+measurement, records for each Raw and Graph run on these four cases whether a successful `node_*`
+metric query returned measured values for the faulty node; queries that returned only node
+identifiers do not count. Raw did in 38 of 48 runs and Graph in 30. In the 27 pairs where both
+arms did, Raw was correct in 19 and Graph in 11, and all eight discordant pairs had Raw correct.
+The audit reads the private result rows and lists each counted call by ordinal and published
+result hash; it carries no telemetry.
+
 ## Focused micro-benchmarks
 
 Discovery asks the model to find the table and signal carrying incident evidence, then return

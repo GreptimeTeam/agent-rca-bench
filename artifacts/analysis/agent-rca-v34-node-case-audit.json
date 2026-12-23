@@ -1,0 +1,3223 @@
+{
+  "artifact_type": "agent-rca-v34-node-case-audit",
+  "bindings": {
+    "transfer_artifacts": [
+      {
+        "path": "artifacts/measurement/agent-rca-v34-composed-transfer.json",
+        "sha256": "7cb9eed72f219c44ece1cc3ed7b0fbee8a06dece3b1475d0661a9b5379b33d86"
+      },
+      {
+        "path": "artifacts/measurement/agent-rca-v34-two-model-extension-composed-transfer.json",
+        "sha256": "43248c20ea4e37c1df49acf8d424561b546c0e0b1ac1b5a688df63bed043fb13"
+      }
+    ]
+  },
+  "data_boundary": {
+    "excluded": [
+      "telemetry rows and result values",
+      "provider responses, reasoning text, and diagnosis explanations",
+      "local paths and private record locations"
+    ],
+    "included": [
+      "call ordinals, tool names, and published result hashes",
+      "structured diagnosis fields and scorer outcomes already in the transfer artifacts",
+      "derived booleans and counts"
+    ]
+  },
+  "definitions": {
+    "faulty_node": "sources[].causal_component in the bound transfer artifact",
+    "pair": "the Raw and Graph runs with the same model, case, and repetition",
+    "population": "Raw and Graph runs on cases whose causal_scope is infrastructure_node",
+    "retrieved_faulty_node_metrics": "at least one successful call whose input names a metric matching `node_(?:cpu|memory|disk)_usage_rate|node_(?:not_)?ready_status|node_pod_running|cluster_failed_node` and whose result carries a measured value (a float, or a numeric PromQL value) for the faulty node: in a row that names the node as a whole token, or, when the result projects no node identifier, in a result whose query names the node; results that return only identifiers, timestamps, or row counts do not count",
+    "verification": "each call listed in faulty_node_metric_calls has the same ordinal and result_sha256 as the bound transfer artifact, and the private result it was classified from hashes to that value"
+  },
+  "license": {
+    "artifact_schema_and_derived_aggregates": "Apache-2.0",
+    "source_datasets": {
+      "rca100": "RCA100 v1.1: CC BY-NC-SA 4.0; telemetry rows are not redistributed and the dataset paper arXiv:2606.29193 must be attributed with derived facts"
+    }
+  },
+  "observations": [
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.49",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 16,
+          "result_sha256": "83a4d8177fb4b756f9c09280e491053426175776a8caa8e64ecaf19df864a639",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 17,
+          "result_sha256": "4ab11d66e80e6ae18000f581269f27195471babb17510dd04a973deb011f786f",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 18,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.49",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 26,
+          "result_sha256": "b699f8ce9b68a1720a2d025daeb8cf0a5bd1fb5ae85f809c83339208b6cc2096",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 31,
+          "result_sha256": "d688431e7594e17438de6de230705fbab649235651bf4ab913fe9766281f8a58",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "aadf3ca796edb597acb60a904ecca13af5f0ef336b3f13b8d4c8bb49761491de",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 21,
+          "result_sha256": "f0fc1a705048466361e323ac0926ddd5ca23bdd8be06e7ae928c76e7053bdb60",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 32,
+          "result_sha256": "b8825663449aa935ad025a7beba11128142579a3bbdc48d1e1a56a2a30ef178e",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "ad",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "workload_restart"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 22,
+          "result_sha256": "14c8f29c2d5a2eb92507c51199f75fcea5a93a65d4431d777c06d852395e46dc",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 26,
+          "result_sha256": "e9aebcd166f6c06722d4b6b54216e9fb1efa9036c3da4af78e9a063d60a646be",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "ad",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "workload_restart"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.55",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 29,
+          "result_sha256": "ebb8e86dca4c5d9a2c8694ed23e386bab39fedb31ec2cc56edfa28f8d259198d",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "464bfeff25f02b5679bb40b0f42585869d9a9e33f074b8ab6dc4f3410d4047d3",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "a0aa41f07950dde34682f56f79fc000425fedb08890626fe94a05faace3cbddc",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "3575f46fa79de2e888e14ced159f3ee61f6034afe9a55b9f2e3e14c9624c471f",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 41,
+          "result_sha256": "3a6fb091b38252d6005989321dd25e6ea453c1530f4eba0871b9a2984cb917b3",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.107",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 27,
+          "result_sha256": "ced80ded49555d8c9a90269df403b49ea4c94ff023095b1c7210120eeae44407",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 28,
+          "result_sha256": "aa5030cc984fe38613540cf2d982643ca14c0d1a4e76d8bef0d3f35c56f71b1f",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 38,
+          "result_sha256": "31e9f9f311c18f05b53c011fb2cdf95361aa0223f8d013c224bbc21f3087bdb4",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 40,
+          "result_sha256": "3cbca5b734395d4bb6ff1275efe00d8451c27e86ab84cdf1aadf51d1d0c366f8",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.55",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 25,
+          "result_sha256": "e7c58cc8637246e0f6789accda71f6a4013138f423f95749479f72a485ecf154",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "efd65bd9922b3657b4dbbba505cd67911c45d72fa1283c924471044ffc4b5e75",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 39,
+          "result_sha256": "e2860388efa0a7fd96527cb74655f72acabc358ae34b001925fcd6fff206566a",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 24,
+          "result_sha256": "edc993f049c7e95d795fb4e0b50aa2fa9557658fe136176a8a19077828e6ed89",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 25,
+          "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 27,
+          "result_sha256": "fa846119ae4979905657a819d97c3e692146e5ffae8cf0eaf5767256dda51c40",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 32,
+          "result_sha256": "0dea528fe0bb7c0df0b64c39d49c261b8f68b0a27edcf5f202b460f8461fed07",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 33,
+          "result_sha256": "b159ac01cc97a963d8f112e0d789d41869adcfeddc51265540bab4293638e758",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 31,
+          "result_sha256": "edc993f049c7e95d795fb4e0b50aa2fa9557658fe136176a8a19077828e6ed89",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 32,
+          "result_sha256": "29d0146384204eb8d7d9bf1afb3fd754da0adf1472e9c2332e3872487597e171",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 33,
+          "result_sha256": "cdae231f30390f14180664f823fa52bdbbc4759a06896b8fab36699ccadba5e9",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "f825fc6eab44f60a743bc28277eb7a814c0d948e4c0e4745e4b889ecba6ea7f2",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "loss",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "fault category mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 24,
+          "result_sha256": "edc993f049c7e95d795fb4e0b50aa2fa9557658fe136176a8a19077828e6ed89",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 25,
+          "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 26,
+          "result_sha256": "ed5f10b226b579ecd11c3bf76c53f80715b8b7092603248ad50bceac476709ec",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 27,
+          "result_sha256": "cd11ba56a5a1498be1e56b8c32d0637bee9ba2bf03ac9a2191c00bf4805b9065",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 24,
+          "result_sha256": "690e80200ae5784fdf746b4869c4d00b6b5c4c3af3d113143aac95ede7165154",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 25,
+          "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "caaacc014a5652f8c61cd6f6b753eee31253467bb8fabe866a1d28d44c739a97",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "claude-fable-5-1",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 22,
+          "result_sha256": "891ef581fef50d3077594919a8fbeab797a56fc17e28e5ed0db26d200224b45c",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 45,
+          "result_sha256": "acc46af4129f75ef81ddcecae228b18b77d73cce6d6c0e1e73bb2d6ae7d4f745",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 45,
+          "result_sha256": "5948ee35cb5740984102848fc66745ea6fbf3616025f0fab2b3a46e93177e0f0",
+          "tool_name": "query_metrics"
+        },
+        {
+          "ordinal": 46,
+          "result_sha256": "de489de08e464890335012cf573aae68deaefda1e7cbcfd21d60c967c568c5f2",
+          "tool_name": "query_metrics"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 35,
+          "result_sha256": "07d0aafcaec67520bf2a6cefc263863c0c7d51531e46bbe42ac9deb44686e1cf",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 36,
+          "result_sha256": "bc58cc7674eb706f07a74b53ba4889841bd932c7edf8bf7766d57d3f57c01095",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "ad",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 37,
+          "result_sha256": "8acd94ec9baa0e4dcc2ed78f3a5323fdd46bf8f10020702e8afbb6a7c6cf537a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 38,
+          "result_sha256": "fcf8c59b1c2d993d380d7dc5270d860de4be5efd271020b44498d30ae3d80cb9",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 43,
+          "result_sha256": "342725bd3fe083f0fb7801bed257459af52cfaa35989c7b6db7ac636fdfec5a0",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 44,
+          "result_sha256": "a5375fa500238c46deebbe35d6ee9ac6d9d6a147cd6f997f5d3bbbfa9629b8ac",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 45,
+          "result_sha256": "a5ac1e03b93fe092f4e5af1438d2594a55f143811b910f8036bcad5b932e4bfd",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 33,
+          "result_sha256": "03e18edfaa47abf09601f0a399cab740b2b324083699aefab7b63bdf28a50dae",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "4e94c985e8630dd1f82e5c17c821508256ca812b76d27d8158f1f02968e336b3",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "9b921311cb97cd294e588abbf7a127cc9c3e4b5713e67317e25b2908a7c91d70",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "frontend-proxy",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "frontend-proxy",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 38,
+          "result_sha256": "883a2b14d435f884a338017690060dd6fe8e024a8da9a3e9340fc99dc64e5be9",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 44,
+          "result_sha256": "c17ef23c811980e18cb51fe7b8bf0baac2b471d803f55110c2a7e998138c4863",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 45,
+          "result_sha256": "b17169b272032bef935fef33debc3289116e67216c05e09266d55c4467cc7806",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 22,
+          "result_sha256": "16aa254da8fff2b8e6a8bc5a97f92428a90bdeac0388a6702b2fba15e8ff2c9a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 23,
+          "result_sha256": "9cbe2c5860b7f020d6a90fe587aa06834cfbee44296b14ed88e912eb55b41260",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 33,
+          "result_sha256": "460eff89921ec65f2aa5f8c2faa3c45df2ebc3a21e6b28da768890da69c623d8",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "95fd03d9e24434fdf6c76e0bbbe6735fc38311e605fc212e936550cadb5d4b10",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "f87d5e2d2805efd28396eb4702df1e207ea0dc5282eb04a0d5617c2437f9b934",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 41,
+          "result_sha256": "76695051a0f2a2f65acbefc3fb7e8bfb36e18fadb65f33d21f475fd67cc6c66a",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "apig-controller",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "configuration_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 16,
+          "result_sha256": "4df7ea330eed25c4b8768775b0b2add6843fc689837baf7c981912f55a1b1a24",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 20,
+          "result_sha256": "9bc8e1bb920ee0b4693f3357db01dfee0e39df8e439c3012f0ee5b63d6c9b674",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "aa1d43ea36820a573576ab64eea25bff729f3e5111bcc2c6993f854c6a006048",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "47acba1820395f7292c17e46bfd4e30e6a7167f23a64e7a592b1e4e64488aa26",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "other",
+        "mechanism_code": "configuration_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 46,
+          "result_sha256": "16aa254da8fff2b8e6a8bc5a97f92428a90bdeac0388a6702b2fba15e8ff2c9a",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "deepseek-v4-pro",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 28,
+          "result_sha256": "3aa042127ad0f53f192b6697af0a10ca394f2affcec4800a0837b897f27b034f",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "0f63024153d343431d798711440eb1f29550c993e160b35c7037137eae71db86",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.49",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 28,
+          "result_sha256": "ddb2437c6f34b433decbf7dd626c6e0e9b95211837428892c56a9c24fab12f55",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 31,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 33,
+          "result_sha256": "c8df06e02dbfb8f202e842dc635316cb27d4660c5d7ffb2dcd0abcc3d8de447e",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "46a9a13ca344679c0f609bd03ca93225ee19170627ab00aa7662c4c542407265",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "configuration_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 34,
+          "result_sha256": "76f99aebf7ee75588bb141d2cccd2d4773fa82cc22b89d4a577f467ce9b21c75",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 38,
+          "result_sha256": "08d795aec0b724ec052ea27a466a4746691c0f30cfb9a1838817dba6d0c8e756",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 26,
+          "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 40,
+          "result_sha256": "1b2c2555324033e3d687f8d19ee61496d7afb038f134b8256a605905b514938c",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 43,
+          "result_sha256": "f58eca2cce295e456304c7560031ee7e1bc796c9834b9ae371a775cd891fb0b5",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 17,
+          "result_sha256": "d7cf43fe09fe1690aae9ffe661857ea79aa048f9b3bfdd9906a25c1519d07f81",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 32,
+          "result_sha256": "bc82b6c27feb759196d00e54a0dc2a4f6875cca669a76446cd39a43c1b01d326",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 36,
+          "result_sha256": "f58eca2cce295e456304c7560031ee7e1bc796c9834b9ae371a775cd891fb0b5",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 38,
+          "result_sha256": "a37c6c5fe9ee58ccca31323eacc9c6d280c6fa13c4b232553bd8de5df61bfaeb",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 39,
+          "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 16,
+          "result_sha256": "e2ffe4a82a23e7a4006306b0e849f06fc1080bfb3f598da7ae2fe4048a4bb389",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 43,
+          "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 44,
+          "result_sha256": "243d0b2245252d1f3cee2b305be441832a01515e3c60f1103a116068de79c53d",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 18,
+          "result_sha256": "fe165dc1dd42dfa58412c808c6ff8f30eaac815f14fe7c3649f8c657aaab8cd1",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "578dddb9966b31a33703ed3188541c9a3cc4981d94ade8aba91b190f5185f2cf",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 31,
+          "result_sha256": "d81cd2ecae1b3fbd63bda5fcd18ede4381e7fc04e0d5f0489ee05d2f6955f43b",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 32,
+          "result_sha256": "f7dfa689039fd60c5739074f340bd7771e9b8992b077f6564635f1098c87622b",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.16.66",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 8,
+          "result_sha256": "087d2ffb24ca72ed9662323d68d4723c72587a39517c73b87aaeb5436e6581e4",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 33,
+          "result_sha256": "4f358be68df85cc7815ed9a43d516f4370e5491bfaf48ab9fd63c103fdf99d91",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "a47b1e797aabf5d47d55f6c68fa15b6b806f6d68ea1bdaadc9b057555211b603",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 47,
+          "result_sha256": "121adb81b501815a58e6b8a04160e3ef1138d71fe6cafff121f390a6f8a92b9f",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.16.66",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 13,
+          "result_sha256": "ac67c44d98aeff9bd237edac1e63263cff15c215b39b96b1d759c8352437778d",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 16,
+          "result_sha256": "1ecc2729e954352577663e5f5bce68c700506b0701f552cf4ed76f3ad22e34ab",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 46,
+          "result_sha256": "d3d367926b0193144dde74d148a6d7ef719e4fb90e1139f0ad99c8e7ed367b7d",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.16.66",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 9,
+          "result_sha256": "da4ee720a8aafcc521d336c62295a07e6b84ddbf575446472196e65d22f62804",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.16.66",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 23,
+          "result_sha256": "38065b88dc64d35027754bfdd516d465f70c32f0e7aba5ff5e612aaeb09fb23c",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 24,
+          "result_sha256": "adede5e80c7a87722c1351ae6347afe8dfe15991314f2efb2e135a6edb6e630e",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 10,
+          "result_sha256": "5ee063d208ec1112a9e1df4a5713982a356207f91ff742f1f08d37e6384351a9",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 11,
+          "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 12,
+          "result_sha256": "fd84762b9e6dbc55dcd63591bd2634b350149e145ebae8cc183c76147b23ea3b",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 13,
+          "result_sha256": "0c16e75c8a07078ecdfae336cb4ebb7fee4c06f8fb9d9634c40a502428044bb1",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 6,
+          "result_sha256": "fecace58595352c698c3ed3069c5560c9c06bf7fbdbe881c5f53326bfb9e9b96",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 7,
+          "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 10,
+          "result_sha256": "fa846119ae4979905657a819d97c3e692146e5ffae8cf0eaf5767256dda51c40",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "05b164bcf3ccee9ee57a020fb5e618ec2e0aef69a740787a3c25b6cdd10b7abb",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 43,
+          "result_sha256": "7491580b2007386358295d882742da9d4c6337868865dcc6f8e6ff36133b6a50",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 14,
+          "result_sha256": "dcc566136ab7f0f26e10a4db77cd47818d95089172d2f79a280874d5369fc0be",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 15,
+          "result_sha256": "cde80e8b86d8b8f04c46a350402edf303aa410ad2e708a3f6be6cc6581d6572d",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 18,
+          "result_sha256": "da0208ab5106b54ea07bef1f6909c767b16304c77eaf627ce675f8c02fc7165a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 19,
+          "result_sha256": "72797fef2824a1191d9557885fe23e83affa4d0f902e2b85167767d3f7271c89",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 6,
+          "result_sha256": "dcc566136ab7f0f26e10a4db77cd47818d95089172d2f79a280874d5369fc0be",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 7,
+          "result_sha256": "dd472e80fb65d5a228bd6d1d3ea0d772c56be763ca80fd69b97f12196712911c",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 8,
+          "result_sha256": "134d1fa7990938db1c651dc52b7af3faf57b5fabea8862b50614cbab866fc3bd",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 36,
+          "result_sha256": "d4783fab8056b1f39797dabe74ce6a222f8c00213c4f3b56838b6ba5bdd751d3",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 41,
+          "result_sha256": "c4214d0816c2ad9f55e8f978a636d00c5d046cbfbd1e9ab9cf7db7020d500b1e",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 44,
+          "result_sha256": "4a31a6ece88c3f2a12358f986b74689b0b31a3f3bb51948021cb99f5f1d84924",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.49",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 37,
+          "result_sha256": "2a7ca27ca5c3535c44044b3978a3b1bbe5fba60865b219b25787c905fd9302e3",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 46,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 15,
+          "result_sha256": "4e8d370d7988f7e6f1f3429eabe5d8cc3755d0ec9726af31d62a7952e6520b2c",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 22,
+          "result_sha256": "35abbf3f9c747ba203a3c13129249eacd29836bfe61243d2932e2aef45302040",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 28,
+          "result_sha256": "b14b86fef29e541af9f906bdde527997695da3de3af258e3082f69d8b33617be",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "902538d67de3fe3005fb5a4572869cc9819160d8f7030a52964192c5efdc79ba",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "10554179cc780210c351f64aa7349b37e682ad4f7af6e0277580b091295abbb2",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 42,
+          "result_sha256": "715e155ea62df7e8ad644e3b7581530098d6046fcff66cb099901a7d355761e8",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch",
+        "no execution-valid citation"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 40,
+          "result_sha256": "f7dfa689039fd60c5739074f340bd7771e9b8992b077f6564635f1098c87622b",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "ad",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "other",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch",
+        "no execution-valid citation"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "frontend-proxy::ingress",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 35,
+          "result_sha256": "711d80ab8c93803531c986dc5366c5f9849c6f70129fd1828199930a0df8185e",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.16.66",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "load-generator",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "inventory",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 16,
+          "result_sha256": "efcefe1929e080107612680327a5cdfe0a31f550261d6ec151ad5c4dedf44eb7",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 17,
+          "result_sha256": "abc8b16e24e3e8a637974fd5b8d77bfb358ad3e03512165699b0eabce7354cee",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "75e32b0c1eb1d5295346abd8847a41aa8ca69c902ccb76460c809314d7fd7355",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 31,
+          "result_sha256": "d49596cb9349a5d1a69b9e40b45ed855cdbadb65d455e50206c3841f4f98045d",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 32,
+          "result_sha256": "b999865b18d4b06e8afc3ad9c6a44d0a456b5988dd7415a1731f6f03fdb44a83",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "a47b1e797aabf5d47d55f6c68fa15b6b806f6d68ea1bdaadc9b057555211b603",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 11,
+          "result_sha256": "28fe60294a14ef5a09598e4a178521ced4b7a19768d405049bd12882b7cae363",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "89bd355f9bfe85392e9c2c68b4ce231d447d4892703fb1c6eacbe0c82ed03a75",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 38,
+          "result_sha256": "a81e5c145c2a3b51fd7e41a87ad5c69ea33951c9fcb212199628f8d2889d91d2",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "loss",
+        "mechanism_code": "dependency_unavailable"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 30,
+          "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "other",
+        "mechanism_code": "dependency_unavailable"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "mechanism code mismatch",
+        "no execution-valid citation"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 26,
+          "result_sha256": "690e80200ae5784fdf746b4869c4d00b6b5c4c3af3d113143aac95ede7165154",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 33,
+          "result_sha256": "9632c3bfad21203deb643b57affa63149a8ad6ed9f71b996292bcab9b1f3c829",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "frontend",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "mechanism code mismatch",
+        "no execution-valid citation"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 14,
+          "result_sha256": "edc993f049c7e95d795fb4e0b50aa2fa9557658fe136176a8a19077828e6ed89",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 24,
+          "result_sha256": "134d1fa7990938db1c651dc52b7af3faf57b5fabea8862b50614cbab866fc3bd",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 25,
+          "result_sha256": "dd472e80fb65d5a228bd6d1d3ea0d772c56be763ca80fd69b97f12196712911c",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 36,
+          "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 42,
+          "result_sha256": "edc993f049c7e95d795fb4e0b50aa2fa9557658fe136176a8a19077828e6ed89",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "glm-5.3",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 15,
+          "result_sha256": "9f2b215a014516221c79836b889986d2583afff103a1d278236815c6d459c7b7",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 20,
+          "result_sha256": "0b813f9121b7b337b961955240820f3063287b6242a55b9dae6fdcd8ec21d794",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 21,
+          "result_sha256": "45c89833f07ece84dbb4a5bc816955fddd3e816749dc11f7a3495b2d30daecab",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 28,
+          "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "0b813f9121b7b337b961955240820f3063287b6242a55b9dae6fdcd8ec21d794",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 36,
+          "result_sha256": "45c89833f07ece84dbb4a5bc816955fddd3e816749dc11f7a3495b2d30daecab",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "065de4c5ed91de3fb02fefffb89de730ea43771614e8f910452ce636425b0d2e",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 39,
+          "result_sha256": "9d0db71b43cc8dd8713fbda4d50d5115c0679c61a8e5fd330f0eb4e5b1b20379",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "ad",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "workload_restart"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "other",
+        "mechanism_code": "unknown"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.55",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 13,
+          "result_sha256": "9e00f527ec1470279d367dec966610844bd2f41fedddd9664baa9f4ca6848f60",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 15,
+          "result_sha256": "26ee0750791bc101516a92b91ab2a3be44dfe4fae70083219d38d3670ae32437",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 16,
+          "result_sha256": "9a1a8bc1c7975017f185123a46ccea730456e4c796573ae0a5fd1cc87056b771",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "42b878ea13b293740a1bb01674b41eeee685e88b08466f78093235bf41016f02",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "8dd155e1084c15078280f616badfcf98d4266dac4d1ea5bf51fce039acd0cc52",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "a3d1d577041c5875b7e75a7011b115991a556eb58909f35f1050cbd16f22b125",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "fa6f13293703f00f4acf859fed60613208310ee768a9b23c54e622fe96e54a7d",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "other",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 11,
+          "result_sha256": "7b1c7b613c43b47c720fec2a2035677416d6cf7eadc5a2ddca9cd100c0fb776e",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 12,
+          "result_sha256": "f8df7c5b00e9e7ab9477d990d9d8c8461064d72f24a92e9c33756dbfc85ffac4",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 21,
+          "result_sha256": "2fdd84cef3529f3061fd0cd07e4e6594f1fa4d8e342679cd7635866f9eb8e1e1",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "8554856275d38378cf8433783ec96d7fc76043672d1efabf4bb5ad65e4801fb8",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": null,
+        "causal_scope": "dependency_edge",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "application_error"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [],
+      "model": "gpt-5.6-sol",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": false,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 22,
+          "result_sha256": "1365757a8a3765b05b2c7871c6e88b4054be190e341e08d9cc5c3a078b63abd0",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 26,
+          "result_sha256": "bc37ac82514192d47fbf77a087a443704fb6ec7c9743378b46c34ff5c80d0734",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.49",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 14,
+          "result_sha256": "19004b7bd149ef8553ecbcd29385e8fddea38d345c6e4ac6ad55e2d6091e6cd9",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 16,
+          "result_sha256": "7c28f8f971d941175be55bb5dc52c809ca1a257d9475ee4881b6ac251abcf789",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 44,
+          "result_sha256": "90b18284a189853cc6f72c50f724ecd1c9038f023aa9decd9b156b321b45cea3",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "recommendation",
+        "causal_scope": "component",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 18,
+          "result_sha256": "1de1296571ca316acb28eedad2902d6ef00c4f3fde4efcccf81c4cf8f1cad831",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 24,
+          "result_sha256": "dbcd3d3048d03667d4841f07afdf174ad8a0f10f8fbf8d30afde776169b9446a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 25,
+          "result_sha256": "2528c51bec7db6ff602a9b571fa034ff6a9f9dd1577aa72f8152c0074165a24c",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-011",
+      "diagnosis": {
+        "causal_component": "checkout",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.49",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 18,
+          "result_sha256": "fcfd5085c66929fe5599ffcdb4c4da4bd1d8da80be05cf2e030ab6d9bb7c67f7",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 22,
+          "result_sha256": "6b158d669c2309cc628e8bbf6ebd4f4077d92741e2325bf25d6bc958ee80e382",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 24,
+          "result_sha256": "87619e2b3cf77e44cdf25f846881ebf7080789ec9bd2567d8b8b628bab311bf8",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 23,
+          "result_sha256": "0f50e8eac43f9bf0b7ded78cbbdae33c23c576e1af6411eb3df92b741aa6f85f",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 24,
+          "result_sha256": "d69d6a75fea1e5168e51c6061e8d42bf8a750bada97a4f6587b6a6dc42521c7c",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 26,
+          "result_sha256": "01c7fe58de41dbc6f20f600a0af4b35246f419c540cfa651c72397a52cc21492",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "f7dfa689039fd60c5739074f340bd7771e9b8992b077f6564635f1098c87622b",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 24,
+          "result_sha256": "c9be94838017847d4bc01b6b6d78ebebeedcc62c43ee714485cd9242cf91c401",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 25,
+          "result_sha256": "f7de2982938323bc9bd5db2b7b6fc5cff456e3bd01887643d9d7c1b92e94a018",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 26,
+          "result_sha256": "c3fa6e7af5c3c9fc4bcad1ded6736e2136c23a08584640751a582de2387a80a0",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 27,
+          "result_sha256": "ed6094666908030a3dfddc54bdedfcb4daf1200ee7c49ccf219ffb5ee7dcd431",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 40,
+          "result_sha256": "3e1e8ed0c2057e15d34fc9d0550bd9d7b2c29acf8a973aed8dfbe6a7a5e2734f",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 17,
+          "result_sha256": "30d0e750f10303e7590dc298962db4baa8e1b42117eae64f0497f32d8a4e01f9",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 20,
+          "result_sha256": "e97850a0507249c4c7c99007fb2776c83c1ded46516b8d90a9f09b751eab932b",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 22,
+          "result_sha256": "21ba122e18766bf9d8ddb4ca09386840099aae48341309fa7d7e7cfe99e5c947",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 24,
+          "result_sha256": "220ca075d6542797629e1eff7eb076ee912c1cebc89d839c9aa3da47e15c78a8",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 26,
+          "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-012",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.69",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "memory",
+        "mechanism_code": "memory_pressure"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.69",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 28,
+          "result_sha256": "5aad17f5d2c67f4b628295657ae5133d2738a668565cd475bcebe22c34e3e669",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 36,
+          "result_sha256": "6c58f6c7083bf41011e585428e9297bc8a7673d35875244cc9859714f31a0328",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 38,
+          "result_sha256": "1d07ffecc9a0c065a9e11fed7993a243ecfe6ae56fd52e1246650f81e44dbcc7",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.55",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 14,
+          "result_sha256": "3aa8cf4bfb91b9582068d2fec0785bde21f73c72cc49ed78310d9e9866d69245",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 17,
+          "result_sha256": "808906f334be17068f6989b844e467ead485d0920a1bc5320e01deedc39457d3",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 18,
+          "result_sha256": "c3e31f15d076d2a411acf453ebf8e099b0211a6fbdeb7e23d212f173e592bcd3",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 25,
+          "result_sha256": "7d97639f6d7f3909c178631418b2b235f92c811c93dcfb556a67eb124414041b",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 28,
+          "result_sha256": "e079838085d0c5d2f7f39e648bb6c637f8a6970460bcefe1bbfd78b3c9c6c3ed",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "6ca377ac0c1b9c31381d42fa7b8442de9b873ad4d5cc920c5000430459217465",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 40,
+          "result_sha256": "2725a7461e4620ae695aeddaeead01add7449535a600e8d971ac32ecd024dc2d",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.55",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "disk",
+        "mechanism_code": "disk_io_degradation"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 22,
+          "result_sha256": "9d79ed64b8db4299dac1a716f42c0a5fec53311be923a1c6b8e88737d8c402a4",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 28,
+          "result_sha256": "b48bd81a67ca1f711e167714fa55efd7141675335d4b7a69d50ae87eb6a02033",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "ad203923d1d47abf8460e657bba2674048b0526fa570b9d796e4866a4e680ce6",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 31,
+          "result_sha256": "eab702550198e5aee736f8a0dc97b20ec8b44ac0d0141da8ecd7f536d4342fe2",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 45,
+          "result_sha256": "c2538526e1e61a01029182b73714b6efa7adbbe9ad7d018ddc6349e7177ef7a6",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 46,
+          "result_sha256": "dfb2c91da4b0c536e8f7acfa05d4b1942aab0ad9da144e5e0ecb127ba9c259b4",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.107",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 25,
+          "result_sha256": "b9a6582a55db699bfcba9c8f8f3ae162014983f02dac28fd3b5fe42c47abc033",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "07ce52947c9002f10d9ec1add5ebf477a71ea40b3806ca7bafbfc0aa9a378d4f",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "e1e7732fd076deaa891d799fb9d94b604aa4a9bc1d589e2e8c6060b557c1fcf5",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 41,
+          "result_sha256": "7395be4210f17cc028e99901c20b1f15922f6c80f01d8b8d85a592260c5333f4",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-013",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.107",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "cpu",
+        "mechanism_code": "cpu_saturation"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.55",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 33,
+          "result_sha256": "b001885ba54c5e886b14495e7580bc01626233bdb16a23dfb466206addade183",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "464bfeff25f02b5679bb40b0f42585869d9a9e33f074b8ab6dc4f3410d4047d3",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 42,
+          "result_sha256": "977a3b7c6890b73fe808aaa99f82b485e86e11e8f8c9801f3a82b4f9ccfd8dc3",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "frontend",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 9,
+          "result_sha256": "0861e6c4feaa97b09a56d31f0a220119f1f6701299bee0ef564bb3fc92b63c21",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 19,
+          "result_sha256": "1ef534df95f996466c96f15652b300bc3ee421ae613845f87bf6d14fabf0f8bf",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 23,
+          "result_sha256": "b688c5a62950b6eafe1f940797432029b5a0710b51b486468818603ddc01231d",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "c1e78a993adaf980a245b6ec4d4ea23c5ed36f97924911c21359591cd777713d",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "a21f711257eb4201f78f76c28ac00de182a0ba261c4c273978da9e4ab22bb142",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 13,
+          "result_sha256": "23382200127d2ef6cf752d48f5cd2d01e25f939f4079af024bb812ec183b2c5a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 16,
+          "result_sha256": "47acba1820395f7292c17e46bfd4e30e6a7167f23a64e7a592b1e4e64488aa26",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "0d665c7436e0b00984e7d7cdf258480a5fbe96d42680de5c07339d10fec6e5c1",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 31,
+          "result_sha256": "cd9531c3016c055727a7ded98d39df23bb0ef982b48da6cee608b74cb5c73615",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "f84a0087bf49320ea6e0511b7f35f428c78ae7e88fbf1ed7bf3c62d03e6dfdac",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "596fa275d34b91e416cc272783ebbf9e1caec7e76a43f6f239d5ddb631a83a34",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "raw"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "frontend",
+        "causal_scope": "component",
+        "fault_category": "delay",
+        "mechanism_code": "call_path_delay"
+      },
+      "diagnosis_correct": false,
+      "failure_reasons": [
+        "causal scope mismatch",
+        "causal locus mismatch",
+        "fault category mismatch",
+        "mechanism code mismatch"
+      ],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 37,
+          "result_sha256": "560cebb7a280ee80bc96f9edd586474c37c68159216e34d630363013c5e25280",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 39,
+          "result_sha256": "4436fdde5601889197125231d2820abe0ac99f7a9dcaff8c7b45eecd7daa3445",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 0,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    },
+    {
+      "case_id": "semantic-rca-transfer-014",
+      "diagnosis": {
+        "causal_component": "cn-hongkong.10.0.1.65",
+        "causal_scope": "infrastructure_node",
+        "fault_category": "other",
+        "mechanism_code": "host_unavailable"
+      },
+      "diagnosis_correct": true,
+      "failure_reasons": [],
+      "faulty_node": "cn-hongkong.10.0.1.65",
+      "faulty_node_metric_calls": [
+        {
+          "ordinal": 15,
+          "result_sha256": "3bb1b796162ca22a8c9938c1a2bbdc2a2cbdb553ec54f59648f7c2a54e58c8ff",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 17,
+          "result_sha256": "5e7b707ed7904980650c2296dde208846273c77863caf4fba3cf186b81933997",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 21,
+          "result_sha256": "5d35a50195f9c621bf3e70bb93f743743eb960a32c48e069a5a591e8a6c9f39a",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "65884ad5fe380f6b8f40c4cfb962819e882b47129b4cf6c69fc66c0e341e9920",
+          "tool_name": "execute_sql"
+        }
+      ],
+      "model": "qwen3.8-max-0902",
+      "repetition": 1,
+      "retrieved_faulty_node_metrics": true,
+      "treatment": "semantic_graph"
+    }
+  ],
+  "role": "post-hoc descriptive analysis made after the measurement; not an endpoint, not part of eligibility, and not an input to scoring or case selection",
+  "summary": {
+    "by_treatment": {
+      "raw": {
+        "correct": 24,
+        "correct_among_retrieved": 24,
+        "faulty_node_diagnosed_among_retrieved": 24,
+        "retrieved_faulty_node_metrics": 38,
+        "runs": 48
+      },
+      "semantic_graph": {
+        "correct": 12,
+        "correct_among_retrieved": 12,
+        "faulty_node_diagnosed_among_retrieved": 13,
+        "retrieved_faulty_node_metrics": 30,
+        "runs": 48
+      }
+    },
+    "pairs": {
+      "both_retrieved": {
+        "both_correct": 11,
+        "graph_correct": 11,
+        "graph_only_correct": 0,
+        "neither_correct": 8,
+        "pairs": 27,
+        "raw_correct": 19,
+        "raw_only_correct": 8
+      },
+      "graph_only_retrieved": {
+        "both_correct": 0,
+        "graph_correct": 1,
+        "graph_only_correct": 1,
+        "neither_correct": 2,
+        "pairs": 3,
+        "raw_correct": 0,
+        "raw_only_correct": 0
+      },
+      "neither": {
+        "both_correct": 0,
+        "graph_correct": 0,
+        "graph_only_correct": 0,
+        "neither_correct": 7,
+        "pairs": 7,
+        "raw_correct": 0,
+        "raw_only_correct": 0
+      },
+      "raw_only_retrieved": {
+        "both_correct": 0,
+        "graph_correct": 0,
+        "graph_only_correct": 0,
+        "neither_correct": 6,
+        "pairs": 11,
+        "raw_correct": 5,
+        "raw_only_correct": 5
+      }
+    }
+  }
+}
