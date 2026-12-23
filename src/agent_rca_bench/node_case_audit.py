@@ -1,10 +1,10 @@
-"""Post-hoc audit of the infrastructure-node cases: did a run see the faulty node's metrics?
+"""Post-hoc audit of the infrastructure-node cases: did a run retrieve the faulty node's metrics?
 
 The published transfer artifacts carry every tool input and a hash of every result,
 but not the result rows, because RCA100 telemetry is not redistributed. Whether a
-query returned the faulty node's metrics is therefore decided here from the private
-run records, and each private result is accepted only when its canonical hash equals
-the `result.sha256` already published for that call. The output carries derived
+query returned metric values for the faulty node is therefore decided here from the
+private run records, and each private result is accepted only when its canonical hash
+equals the `result.sha256` already published for that call. The output carries derived
 booleans, call ordinals, and those hashes; it carries no telemetry rows.
 """
 
@@ -24,8 +24,6 @@ from agent_rca_bench.transfer_release import canonical_sha256
 ARTIFACT_TYPE = "agent-rca-v34-node-case-audit"
 TREATMENTS = ("raw", "semantic_graph")
 
-# Node-level metric names in the RCA100 replay. A call counts as seeing the faulty
-# node's metrics only when its input names one of these and its rows carry the node.
 NODE_METRIC = re.compile(
     r"node_(?:cpu|memory|disk)_usage_rate|node_(?:not_)?ready_status|node_pod_running"
     r"|cluster_failed_node"
@@ -35,6 +33,36 @@ NODE_METRIC = re.compile(
 def _node_pattern(node: str) -> re.Pattern[str]:
     # `10.0.1.5` must not match inside `10.0.1.55`.
     return re.compile(rf"(?<![\w.]){re.escape(node)}(?![\w.])")
+
+
+def _carries_value(column: str, cell: object) -> bool:
+    # Metric values reach the agent as floats from SQL and as numeric strings in the
+    # PromQL `value` column. Integers are left out: here they are timestamps, time
+    # buckets, and row counts, none of which is a measurement of the node.
+    if isinstance(cell, float):
+        return True
+    if column == "value" and isinstance(cell, str):
+        try:
+            float(cell)
+        except ValueError:
+            return False
+        return True
+    return False
+
+
+def _returns_node_values(
+    query_input: object, columns: list, rows: list, node: re.Pattern[str]
+) -> bool:
+    """Whether a result carries a measured value that belongs to the faulty node.
+
+    A value belongs to the node when its row names the node, or when the query
+    selects the node by identifier and so need not project it. Rows that name the
+    node without a value - `SELECT DISTINCT entity_name` - are identifier lookups.
+    """
+    valued = [row for row in rows if any(map(_carries_value, columns, row))]
+    if node.search(json.dumps(query_input, sort_keys=True)) and valued:
+        return True
+    return any(node.search(json.dumps(row, default=str)) for row in valued)
 
 
 def _run_key(item: Mapping[str, object]) -> tuple[str, str, str, int]:
@@ -71,10 +99,11 @@ def _faulty_node_metric_calls(
     for public, private in zip(public_calls, private_calls, strict=True):
         if public.get("error") is True or public.get("result") is None:
             continue
-        if not NODE_METRIC.search(json.dumps(public.get("input"), sort_keys=True)):
+        query_input = public.get("input")
+        if not NODE_METRIC.search(json.dumps(query_input, sort_keys=True)):
             continue
-        rows = private["output"].get("rows")
-        if pattern.search(json.dumps(rows, default=str)):
+        output = private["output"]
+        if _returns_node_values(query_input, output["columns"], output["rows"], pattern):
             seen.append(
                 {
                     "ordinal": public["ordinal"],
@@ -136,7 +165,7 @@ def build_audit(
                 "treatment": treatment,
                 "repetition": repetition,
                 "faulty_node": node,
-                "saw_faulty_node_metrics": bool(seen),
+                "retrieved_faulty_node_metrics": bool(seen),
                 "faulty_node_metric_calls": seen,
                 "diagnosis": {
                     field: diagnosis.get(field)
@@ -161,16 +190,18 @@ def build_audit(
         "definitions": {
             "population": "Raw and Graph runs on cases whose causal_scope is infrastructure_node",
             "faulty_node": "sources[].causal_component in the bound transfer artifact",
-            "saw_faulty_node_metrics": (
+            "retrieved_faulty_node_metrics": (
                 "at least one successful call whose input names a metric matching "
-                f"`{NODE_METRIC.pattern}` and whose returned rows contain the faulty node "
-                "identifier as a whole token"
+                f"`{NODE_METRIC.pattern}` and whose result carries a measured value (a float, "
+                "or a numeric PromQL value) for the faulty node: in a row that names the node "
+                "as a whole token, or in a result whose query names the node; results that "
+                "return only identifiers, timestamps, or row counts do not count"
             ),
             "pair": "the Raw and Graph runs with the same model, case, and repetition",
             "verification": (
                 "each call listed in faulty_node_metric_calls has the same ordinal and "
-                "result_sha256 as the bound transfer artifact; replaying the source case and "
-                "rerunning the published tool input reproduces that hash"
+                "result_sha256 as the bound transfer artifact, and the private result it was "
+                "classified from hashes to that value"
             ),
         },
         "bindings": {
@@ -208,14 +239,14 @@ def _summary(observations: list[dict[str, object]]) -> dict[str, object]:
     by_treatment = {}
     for treatment in TREATMENTS:
         rows = [item for item in observations if item["treatment"] == treatment]
-        saw = [item for item in rows if item["saw_faulty_node_metrics"]]
+        retrieved = [item for item in rows if item["retrieved_faulty_node_metrics"]]
         by_treatment[treatment] = {
             "runs": len(rows),
             "correct": sum(item["diagnosis_correct"] for item in rows),
-            "saw_faulty_node_metrics": len(saw),
-            "correct_among_saw": sum(item["diagnosis_correct"] for item in saw),
-            "faulty_node_diagnosed_among_saw": sum(
-                item["diagnosis"]["causal_component"] == item["faulty_node"] for item in saw
+            "retrieved_faulty_node_metrics": len(retrieved),
+            "correct_among_retrieved": sum(item["diagnosis_correct"] for item in retrieved),
+            "faulty_node_diagnosed_among_retrieved": sum(
+                item["diagnosis"]["causal_component"] == item["faulty_node"] for item in retrieved
             ),
         }
 
@@ -223,21 +254,25 @@ def _summary(observations: list[dict[str, object]]) -> dict[str, object]:
         (item["model"], item["case_id"], item["repetition"], item["treatment"]): item
         for item in observations
     }
-    groups: dict[str, Counter[str]] = {
-        name: Counter() for name in ("both_saw", "raw_only_saw", "graph_only_saw", "neither_saw")
+    pair_keys = {
+        treatment: {key[:3] for key in index if key[3] == treatment} for treatment in TREATMENTS
     }
-    for (model, case_id, repetition, treatment), raw in sorted(index.items()):
-        if treatment != "raw":
-            continue
-        graph = index.get((model, case_id, repetition, "semantic_graph"))
-        if graph is None:
-            raise ValueError(f"Raw run has no Graph pair: {(model, case_id, repetition)}")
+    if pair_keys["raw"] != pair_keys["semantic_graph"]:
+        unpaired = sorted(pair_keys["raw"] ^ pair_keys["semantic_graph"])
+        raise ValueError(f"runs without a Raw/Graph pair: {unpaired}")
+    groups: dict[str, Counter[str]] = {
+        name: Counter()
+        for name in ("both_retrieved", "raw_only_retrieved", "graph_only_retrieved", "neither")
+    }
+    for model, case_id, repetition in sorted(pair_keys["raw"]):
+        raw = index[(model, case_id, repetition, "raw")]
+        graph = index[(model, case_id, repetition, "semantic_graph")]
         name = {
-            (True, True): "both_saw",
-            (True, False): "raw_only_saw",
-            (False, True): "graph_only_saw",
-            (False, False): "neither_saw",
-        }[(raw["saw_faulty_node_metrics"], graph["saw_faulty_node_metrics"])]
+            (True, True): "both_retrieved",
+            (True, False): "raw_only_retrieved",
+            (False, True): "graph_only_retrieved",
+            (False, False): "neither",
+        }[(raw["retrieved_faulty_node_metrics"], graph["retrieved_faulty_node_metrics"])]
         r, g = raw["diagnosis_correct"], graph["diagnosis_correct"]
         group = groups[name]
         group["pairs"] += 1

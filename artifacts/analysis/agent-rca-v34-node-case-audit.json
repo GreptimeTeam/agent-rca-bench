@@ -28,8 +28,8 @@
     "faulty_node": "sources[].causal_component in the bound transfer artifact",
     "pair": "the Raw and Graph runs with the same model, case, and repetition",
     "population": "Raw and Graph runs on cases whose causal_scope is infrastructure_node",
-    "saw_faulty_node_metrics": "at least one successful call whose input names a metric matching `node_(?:cpu|memory|disk)_usage_rate|node_(?:not_)?ready_status|node_pod_running|cluster_failed_node` and whose returned rows contain the faulty node identifier as a whole token",
-    "verification": "each call listed in faulty_node_metric_calls has the same ordinal and result_sha256 as the bound transfer artifact; replaying the source case and rerunning the published tool input reproduces that hash"
+    "retrieved_faulty_node_metrics": "at least one successful call whose input names a metric matching `node_(?:cpu|memory|disk)_usage_rate|node_(?:not_)?ready_status|node_pod_running|cluster_failed_node` and whose result carries a measured value (a float, or a numeric PromQL value) for the faulty node: in a row that names the node as a whole token, or in a result whose query names the node; results that return only identifiers, timestamps, or row counts do not count",
+    "verification": "each call listed in faulty_node_metric_calls has the same ordinal and result_sha256 as the bound transfer artifact, and the private result it was classified from hashes to that value"
   },
   "license": {
     "artifact_schema_and_derived_aggregates": "Apache-2.0",
@@ -59,11 +59,16 @@
           "ordinal": 17,
           "result_sha256": "4ab11d66e80e6ae18000f581269f27195471babb17510dd04a973deb011f786f",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 18,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -87,11 +92,16 @@
           "ordinal": 31,
           "result_sha256": "d688431e7594e17438de6de230705fbab649235651bf4ab913fe9766281f8a58",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 35,
+          "result_sha256": "aadf3ca796edb597acb60a904ecca13af5f0ef336b3f13b8d4c8bb49761491de",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -113,7 +123,7 @@
       "faulty_node_metric_calls": [],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -141,7 +151,7 @@
       ],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -164,7 +174,7 @@
       ],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -186,7 +196,7 @@
       "faulty_node_metric_calls": [],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -214,7 +224,7 @@
       ],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -236,7 +246,7 @@
       "faulty_node_metric_calls": [],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -258,7 +268,7 @@
       "faulty_node_metric_calls": [],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -292,11 +302,16 @@
           "ordinal": 37,
           "result_sha256": "3575f46fa79de2e888e14ced159f3ee61f6034afe9a55b9f2e3e14c9624c471f",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 41,
+          "result_sha256": "3a6fb091b38252d6005989321dd25e6ea453c1530f4eba0871b9a2984cb917b3",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -338,7 +353,7 @@
       ],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -371,7 +386,7 @@
       ],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -402,6 +417,11 @@
           "tool_name": "execute_sql"
         },
         {
+          "ordinal": 32,
+          "result_sha256": "0dea528fe0bb7c0df0b64c39d49c261b8f68b0a27edcf5f202b460f8461fed07",
+          "tool_name": "execute_sql"
+        },
+        {
           "ordinal": 33,
           "result_sha256": "b159ac01cc97a963d8f112e0d789d41869adcfeddc51265540bab4293638e758",
           "tool_name": "execute_sql"
@@ -409,7 +429,7 @@
       ],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -438,11 +458,16 @@
           "ordinal": 33,
           "result_sha256": "cdae231f30390f14180664f823fa52bdbbc4759a06896b8fab36699ccadba5e9",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "f825fc6eab44f60a743bc28277eb7a814c0d948e4c0e4745e4b889ecba6ea7f2",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -470,6 +495,11 @@
           "tool_name": "execute_sql"
         },
         {
+          "ordinal": 26,
+          "result_sha256": "ed5f10b226b579ecd11c3bf76c53f80715b8b7092603248ad50bceac476709ec",
+          "tool_name": "execute_sql"
+        },
+        {
           "ordinal": 27,
           "result_sha256": "cd11ba56a5a1498be1e56b8c32d0637bee9ba2bf03ac9a2191c00bf4805b9065",
           "tool_name": "execute_sql"
@@ -477,7 +507,7 @@
       ],
       "model": "claude-fable-5-1",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -501,11 +531,16 @@
           "ordinal": 25,
           "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 29,
+          "result_sha256": "caaacc014a5652f8c61cd6f6b753eee31253467bb8fabe866a1d28d44c739a97",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "claude-fable-5-1",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -533,7 +568,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -553,7 +588,7 @@
       "faulty_node_metric_calls": [],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -570,16 +605,10 @@
         "causal locus mismatch"
       ],
       "faulty_node": "cn-hongkong.10.0.1.49",
-      "faulty_node_metric_calls": [
-        {
-          "ordinal": 45,
-          "result_sha256": "06157c9a665b46eb557c984590d5204fc3b5cd23afc43aa52657d44134c6dc11",
-          "tool_name": "execute_sql"
-        }
-      ],
+      "faulty_node_metric_calls": [],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -598,16 +627,10 @@
         "mechanism code mismatch"
       ],
       "faulty_node": "cn-hongkong.10.0.1.49",
-      "faulty_node_metric_calls": [
-        {
-          "ordinal": 28,
-          "result_sha256": "804da52f21d82f58ac72ee38fa07eaf2dfb5740290f1d880c74b1df6cdf8b716",
-          "tool_name": "execute_sql"
-        }
-      ],
+      "faulty_node_metric_calls": [],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -630,7 +653,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -651,16 +674,6 @@
       "faulty_node": "cn-hongkong.10.0.1.69",
       "faulty_node_metric_calls": [
         {
-          "ordinal": 43,
-          "result_sha256": "f2955e65e23eb80d768f6a4749b3639ee7635432ac379029acc8179b833d8b15",
-          "tool_name": "execute_sql"
-        },
-        {
-          "ordinal": 44,
-          "result_sha256": "f2955e65e23eb80d768f6a4749b3639ee7635432ac379029acc8179b833d8b15",
-          "tool_name": "execute_sql"
-        },
-        {
           "ordinal": 45,
           "result_sha256": "5948ee35cb5740984102848fc66745ea6fbf3616025f0fab2b3a46e93177e0f0",
           "tool_name": "query_metrics"
@@ -673,7 +686,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -706,7 +719,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -739,7 +752,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -760,21 +773,6 @@
       "faulty_node": "cn-hongkong.10.0.1.55",
       "faulty_node_metric_calls": [
         {
-          "ordinal": 40,
-          "result_sha256": "1e032e513abb533873dff501c1ce0a5435c543dc519a5ff43f9563ef6a6650e3",
-          "tool_name": "execute_sql"
-        },
-        {
-          "ordinal": 41,
-          "result_sha256": "fc3b254e8d0b7c61e71475444d4c4c9497359173715e79c55f5695101c9292a9",
-          "tool_name": "execute_sql"
-        },
-        {
-          "ordinal": 42,
-          "result_sha256": "96e8f33a10c592f171a8254985ffcd9da8dc4f9509896cc4d8512b4ed99c1aa9",
-          "tool_name": "execute_sql"
-        },
-        {
           "ordinal": 43,
           "result_sha256": "342725bd3fe083f0fb7801bed257459af52cfaa35989c7b6db7ac636fdfec5a0",
           "tool_name": "execute_sql"
@@ -792,7 +790,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -830,7 +828,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -852,7 +850,7 @@
       "faulty_node_metric_calls": [],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -874,7 +872,7 @@
       "faulty_node_metric_calls": [],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -912,7 +910,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -938,11 +936,6 @@
           "tool_name": "execute_sql"
         },
         {
-          "ordinal": 30,
-          "result_sha256": "617598f32b1774c4727525267c794a82fe6beb703df12d132f4654c79bd264e5",
-          "tool_name": "execute_sql"
-        },
-        {
           "ordinal": 33,
           "result_sha256": "460eff89921ec65f2aa5f8c2faa3c45df2ebc3a21e6b28da768890da69c623d8",
           "tool_name": "execute_sql"
@@ -965,7 +958,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1007,7 +1000,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1034,7 +1027,7 @@
       ],
       "model": "deepseek-v4-pro",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1067,7 +1060,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1088,6 +1081,11 @@
           "tool_name": "execute_sql"
         },
         {
+          "ordinal": 31,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
+        },
+        {
           "ordinal": 33,
           "result_sha256": "c8df06e02dbfb8f202e842dc635316cb27d4660c5d7ffb2dcd0abcc3d8de447e",
           "tool_name": "execute_sql"
@@ -1100,7 +1098,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1122,7 +1120,7 @@
       "faulty_node_metric_calls": [],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -1148,6 +1146,11 @@
           "tool_name": "execute_sql"
         },
         {
+          "ordinal": 35,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
+        },
+        {
           "ordinal": 38,
           "result_sha256": "08d795aec0b724ec052ea27a466a4746691c0f30cfb9a1838817dba6d0c8e756",
           "tool_name": "execute_sql"
@@ -1155,7 +1158,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1170,11 +1173,6 @@
       "failure_reasons": [],
       "faulty_node": "cn-hongkong.10.0.1.69",
       "faulty_node_metric_calls": [
-        {
-          "ordinal": 25,
-          "result_sha256": "1fd71eb32e4eb1bd465b16c2311d06bbde2786f87d6943c7440164f05aa9f27f",
-          "tool_name": "execute_sql"
-        },
         {
           "ordinal": 26,
           "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
@@ -1193,7 +1191,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1224,6 +1222,11 @@
           "tool_name": "execute_sql"
         },
         {
+          "ordinal": 38,
+          "result_sha256": "a37c6c5fe9ee58ccca31323eacc9c6d280c6fa13c4b232553bd8de5df61bfaeb",
+          "tool_name": "execute_sql"
+        },
+        {
           "ordinal": 39,
           "result_sha256": "7c33326ef221e713acb0fa1e3b8211182d15fe75662b480b691dfe4891452c6a",
           "tool_name": "execute_sql"
@@ -1231,7 +1234,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1264,7 +1267,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1302,7 +1305,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1330,6 +1333,11 @@
           "tool_name": "execute_sql"
         },
         {
+          "ordinal": 35,
+          "result_sha256": "a47b1e797aabf5d47d55f6c68fa15b6b806f6d68ea1bdaadc9b057555211b603",
+          "tool_name": "execute_sql"
+        },
+        {
           "ordinal": 47,
           "result_sha256": "121adb81b501815a58e6b8a04160e3ef1138d71fe6cafff121f390a6f8a92b9f",
           "tool_name": "execute_sql"
@@ -1337,7 +1345,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1372,7 +1380,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1397,7 +1405,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1427,7 +1435,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1456,11 +1464,16 @@
           "ordinal": 12,
           "result_sha256": "fd84762b9e6dbc55dcd63591bd2634b350149e145ebae8cc183c76147b23ea3b",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 13,
+          "result_sha256": "0c16e75c8a07078ecdfae336cb4ebb7fee4c06f8fb9d9634c40a502428044bb1",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1486,16 +1499,6 @@
           "tool_name": "execute_sql"
         },
         {
-          "ordinal": 8,
-          "result_sha256": "c848e618930a5a005d2017eadc3c249349eab3ec5f934752ae91f642cc2860f6",
-          "tool_name": "execute_sql"
-        },
-        {
-          "ordinal": 9,
-          "result_sha256": "195501c7d8c5fefa55b9baf82ad2460e1ba88600c5d224792f62dbac5af70ba1",
-          "tool_name": "execute_sql"
-        },
-        {
           "ordinal": 10,
           "result_sha256": "fa846119ae4979905657a819d97c3e692146e5ffae8cf0eaf5767256dda51c40",
           "tool_name": "execute_sql"
@@ -1504,11 +1507,16 @@
           "ordinal": 29,
           "result_sha256": "05b164bcf3ccee9ee57a020fb5e618ec2e0aef69a740787a3c25b6cdd10b7abb",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 43,
+          "result_sha256": "7491580b2007386358295d882742da9d4c6337868865dcc6f8e6ff36133b6a50",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1546,7 +1554,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1589,7 +1597,7 @@
       ],
       "model": "gemini-3.8-flash",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1611,7 +1619,7 @@
       "faulty_node_metric_calls": [],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -1637,7 +1645,7 @@
       ],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1656,11 +1664,16 @@
           "ordinal": 37,
           "result_sha256": "2a7ca27ca5c3535c44044b3978a3b1bbe5fba60865b219b25787c905fd9302e3",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 46,
+          "result_sha256": "51661d9f6aebfb569c55fbc5051e5ac731a7d5570e964b05a02e51e952f62370",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1702,11 +1715,16 @@
           "ordinal": 30,
           "result_sha256": "10554179cc780210c351f64aa7349b37e682ad4f7af6e0277580b091295abbb2",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 42,
+          "result_sha256": "715e155ea62df7e8ad644e3b7581530098d6046fcff66cb099901a7d355761e8",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1735,7 +1753,7 @@
       ],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1757,7 +1775,7 @@
       "faulty_node_metric_calls": [],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -1776,16 +1794,10 @@
         "mechanism code mismatch"
       ],
       "faulty_node": "cn-hongkong.10.0.1.69",
-      "faulty_node_metric_calls": [
-        {
-          "ordinal": 32,
-          "result_sha256": "de3adf94453e123557bd86a985c893d6ca6e24d7b55475c0ea7f60a34ebbf248",
-          "tool_name": "execute_sql"
-        }
-      ],
+      "faulty_node_metric_calls": [],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -1808,7 +1820,7 @@
       "faulty_node_metric_calls": [],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -1836,7 +1848,7 @@
       ],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1855,7 +1867,7 @@
       "faulty_node_metric_calls": [],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -1874,16 +1886,10 @@
         "mechanism code mismatch"
       ],
       "faulty_node": "cn-hongkong.10.0.1.55",
-      "faulty_node_metric_calls": [
-        {
-          "ordinal": 37,
-          "result_sha256": "56853ac43bf35ad09b4b206125e7b52db138c82ec64f5f35b495236c556ff25c",
-          "tool_name": "execute_sql"
-        }
-      ],
+      "faulty_node_metric_calls": [],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -1927,11 +1933,16 @@
           "ordinal": 32,
           "result_sha256": "b999865b18d4b06e8afc3ad9c6a44d0a456b5988dd7415a1731f6f03fdb44a83",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 34,
+          "result_sha256": "a47b1e797aabf5d47d55f6c68fa15b6b806f6d68ea1bdaadc9b057555211b603",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -1964,7 +1975,7 @@
       ],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -1985,11 +1996,6 @@
       "faulty_node": "cn-hongkong.10.0.1.65",
       "faulty_node_metric_calls": [
         {
-          "ordinal": 29,
-          "result_sha256": "efa05fcabce18983199769cfc032356aa0964b47d557c9841202d9a60d7dcda0",
-          "tool_name": "execute_sql"
-        },
-        {
           "ordinal": 30,
           "result_sha256": "f201d52aacaae9c84aca522c65cd10e4738ca5f71cae98d65401b458a06bdb24",
           "tool_name": "execute_sql"
@@ -1997,7 +2003,7 @@
       ],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2030,7 +2036,7 @@
       ],
       "model": "glm-5.3",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2078,7 +2084,7 @@
       ],
       "model": "glm-5.3",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2100,7 +2106,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -2122,7 +2128,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -2144,7 +2150,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2166,7 +2172,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2199,7 +2205,7 @@
       ],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2220,11 +2226,6 @@
           "tool_name": "execute_sql"
         },
         {
-          "ordinal": 31,
-          "result_sha256": "6945bd08bf6e03cd00a1a551532540e29509441c569a9934747b98fb0bf1d1ee",
-          "tool_name": "execute_sql"
-        },
-        {
           "ordinal": 35,
           "result_sha256": "0b813f9121b7b337b961955240820f3063287b6242a55b9dae6fdcd8ec21d794",
           "tool_name": "execute_sql"
@@ -2233,11 +2234,21 @@
           "ordinal": 36,
           "result_sha256": "45c89833f07ece84dbb4a5bc816955fddd3e816749dc11f7a3495b2d30daecab",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 37,
+          "result_sha256": "065de4c5ed91de3fb02fefffb89de730ea43771614e8f910452ce636425b0d2e",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 39,
+          "result_sha256": "9d0db71b43cc8dd8713fbda4d50d5115c0679c61a8e5fd330f0eb4e5b1b20379",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2259,7 +2270,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2281,7 +2292,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2303,7 +2314,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -2356,7 +2367,7 @@
       ],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2378,7 +2389,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2400,7 +2411,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2422,7 +2433,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "raw"
     },
     {
@@ -2451,11 +2462,16 @@
           "ordinal": 21,
           "result_sha256": "2fdd84cef3529f3061fd0cd07e4e6594f1fa4d8e342679cd7635866f9eb8e1e1",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 30,
+          "result_sha256": "8554856275d38378cf8433783ec96d7fc76043672d1efabf4bb5ad65e4801fb8",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2477,7 +2493,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 0,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2499,7 +2515,7 @@
       "faulty_node_metric_calls": [],
       "model": "gpt-5.6-sol",
       "repetition": 1,
-      "saw_faulty_node_metrics": false,
+      "retrieved_faulty_node_metrics": false,
       "treatment": "semantic_graph"
     },
     {
@@ -2532,7 +2548,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2556,11 +2572,16 @@
           "ordinal": 16,
           "result_sha256": "7c28f8f971d941175be55bb5dc52c809ca1a257d9475ee4881b6ac251abcf789",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 44,
+          "result_sha256": "90b18284a189853cc6f72c50f724ecd1c9038f023aa9decd9b156b321b45cea3",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2584,11 +2605,6 @@
           "tool_name": "execute_sql"
         },
         {
-          "ordinal": 19,
-          "result_sha256": "c9b374d8ea55f3aa1b50bbbeab3772c71eb767d1394053e81d96e3830e3d6fd7",
-          "tool_name": "execute_sql"
-        },
-        {
           "ordinal": 24,
           "result_sha256": "dbcd3d3048d03667d4841f07afdf174ad8a0f10f8fbf8d30afde776169b9446a",
           "tool_name": "execute_sql"
@@ -2601,7 +2617,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2639,7 +2655,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2677,7 +2693,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2706,11 +2722,21 @@
           "ordinal": 26,
           "result_sha256": "c3fa6e7af5c3c9fc4bcad1ded6736e2136c23a08584640751a582de2387a80a0",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 27,
+          "result_sha256": "ed6094666908030a3dfddc54bdedfcb4daf1200ee7c49ccf219ffb5ee7dcd431",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 40,
+          "result_sha256": "3e1e8ed0c2057e15d34fc9d0550bd9d7b2c29acf8a973aed8dfbe6a7a5e2734f",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2753,7 +2779,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2777,11 +2803,16 @@
           "ordinal": 36,
           "result_sha256": "6c58f6c7083bf41011e585428e9297bc8a7673d35875244cc9859714f31a0328",
           "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 38,
+          "result_sha256": "1d07ffecc9a0c065a9e11fed7993a243ecfe6ae56fd52e1246650f81e44dbcc7",
+          "tool_name": "execute_sql"
         }
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2834,7 +2865,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2860,14 +2891,29 @@
           "tool_name": "execute_sql"
         },
         {
+          "ordinal": 30,
+          "result_sha256": "ad203923d1d47abf8460e657bba2674048b0526fa570b9d796e4866a4e680ce6",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 31,
+          "result_sha256": "eab702550198e5aee736f8a0dc97b20ec8b44ac0d0141da8ecd7f536d4342fe2",
+          "tool_name": "execute_sql"
+        },
+        {
           "ordinal": 45,
           "result_sha256": "c2538526e1e61a01029182b73714b6efa7adbbe9ad7d018ddc6349e7177ef7a6",
+          "tool_name": "execute_sql"
+        },
+        {
+          "ordinal": 46,
+          "result_sha256": "dfb2c91da4b0c536e8f7acfa05d4b1942aab0ad9da144e5e0ecb127ba9c259b4",
           "tool_name": "execute_sql"
         }
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -2909,7 +2955,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2946,7 +2992,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -2966,11 +3012,6 @@
       ],
       "faulty_node": "cn-hongkong.10.0.1.65",
       "faulty_node_metric_calls": [
-        {
-          "ordinal": 8,
-          "result_sha256": "0d785872769c9c8d3c24c69917f946d3f35e5048ed891d7f24080b2c472c5f10",
-          "tool_name": "execute_sql"
-        },
         {
           "ordinal": 9,
           "result_sha256": "0861e6c4feaa97b09a56d31f0a220119f1f6701299bee0ef564bb3fc92b63c21",
@@ -2999,7 +3040,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -3035,19 +3076,19 @@
           "tool_name": "execute_sql"
         },
         {
-          "ordinal": 34,
-          "result_sha256": "c96a70e1161b0bc46c6c889bb087e1d27ec61d10d080aec9f91f266ddc6aa17a",
+          "ordinal": 35,
+          "result_sha256": "f84a0087bf49320ea6e0511b7f35f428c78ae7e88fbf1ed7bf3c62d03e6dfdac",
           "tool_name": "execute_sql"
         },
         {
-          "ordinal": 35,
-          "result_sha256": "f84a0087bf49320ea6e0511b7f35f428c78ae7e88fbf1ed7bf3c62d03e6dfdac",
+          "ordinal": 37,
+          "result_sha256": "596fa275d34b91e416cc272783ebbf9e1caec7e76a43f6f239d5ddb631a83a34",
           "tool_name": "execute_sql"
         }
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "raw"
     },
     {
@@ -3080,7 +3121,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 0,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     },
     {
@@ -3118,7 +3159,7 @@
       ],
       "model": "qwen3.8-max-0902",
       "repetition": 1,
-      "saw_faulty_node_metrics": true,
+      "retrieved_faulty_node_metrics": true,
       "treatment": "semantic_graph"
     }
   ],
@@ -3127,53 +3168,53 @@
     "by_treatment": {
       "raw": {
         "correct": 24,
-        "correct_among_saw": 24,
-        "faulty_node_diagnosed_among_saw": 24,
-        "runs": 48,
-        "saw_faulty_node_metrics": 38
+        "correct_among_retrieved": 24,
+        "faulty_node_diagnosed_among_retrieved": 24,
+        "retrieved_faulty_node_metrics": 38,
+        "runs": 48
       },
       "semantic_graph": {
         "correct": 12,
-        "correct_among_saw": 12,
-        "faulty_node_diagnosed_among_saw": 13,
-        "runs": 48,
-        "saw_faulty_node_metrics": 34
+        "correct_among_retrieved": 12,
+        "faulty_node_diagnosed_among_retrieved": 13,
+        "retrieved_faulty_node_metrics": 30,
+        "runs": 48
       }
     },
     "pairs": {
-      "both_saw": {
+      "both_retrieved": {
         "both_correct": 11,
         "graph_correct": 11,
         "graph_only_correct": 0,
-        "neither_correct": 11,
-        "pairs": 30,
+        "neither_correct": 8,
+        "pairs": 27,
         "raw_correct": 19,
         "raw_only_correct": 8
       },
-      "graph_only_saw": {
+      "graph_only_retrieved": {
         "both_correct": 0,
         "graph_correct": 1,
         "graph_only_correct": 1,
-        "neither_correct": 3,
-        "pairs": 4,
+        "neither_correct": 2,
+        "pairs": 3,
         "raw_correct": 0,
         "raw_only_correct": 0
       },
-      "neither_saw": {
+      "neither": {
+        "both_correct": 0,
+        "graph_correct": 0,
+        "graph_only_correct": 0,
+        "neither_correct": 7,
+        "pairs": 7,
+        "raw_correct": 0,
+        "raw_only_correct": 0
+      },
+      "raw_only_retrieved": {
         "both_correct": 0,
         "graph_correct": 0,
         "graph_only_correct": 0,
         "neither_correct": 6,
-        "pairs": 6,
-        "raw_correct": 0,
-        "raw_only_correct": 0
-      },
-      "raw_only_saw": {
-        "both_correct": 0,
-        "graph_correct": 0,
-        "graph_only_correct": 0,
-        "neither_correct": 3,
-        "pairs": 8,
+        "pairs": 11,
         "raw_correct": 5,
         "raw_only_correct": 5
       }

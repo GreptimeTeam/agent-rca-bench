@@ -27,8 +27,8 @@ protocol.
 - Use transfer artifact schema 3 and report schema 8. Reproduction and CI compose
   the three measurement sources and compare eight derived artifacts byte for byte.
 - Add a post-hoc node-case audit: for each Raw and Graph run on the four
-  infrastructure-node cases, whether a successful query returned the faulty
-  node's metrics, bound to published result hashes. Telemetry rows stay out.
+  infrastructure-node cases, whether a successful query returned measured values
+  for the faulty node, bound to published result hashes. Telemetry rows stay out.
 
 ## [0.1.0] - 2026-09-04
 
