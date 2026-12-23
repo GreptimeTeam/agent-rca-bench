@@ -128,3 +128,20 @@ def test_graph_run_without_a_raw_pair_is_rejected():
 
     with pytest.raises(ValueError, match="without a Raw/Graph pair"):
         _audit(public, private)
+
+
+def test_multi_node_filter_does_not_count_rows_of_another_node():
+    """`entity_name IN (faulty, other)` names the faulty node in the query, but when the
+    rows it returns all belong to the other node the run never saw the faulty one."""
+    query = {
+        "query": f"SELECT entity_name, greptime_value FROM node_pod_running_count "
+        f"WHERE entity_name IN ('{NODE}', 'cn-hongkong.10.0.1.6')"
+    }
+    output = _values([["cn-hongkong.10.0.1.6", 3.0]])
+    public = [_run("raw", query, output, False), _run("semantic_graph", query, output, False)]
+    private = [_private("raw", query, output), _private("semantic_graph", query, output)]
+
+    assert _retrieved(_audit(public, private)) == {
+        ("raw", 0): False,
+        ("semantic_graph", 0): False,
+    }

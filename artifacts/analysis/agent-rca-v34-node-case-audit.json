@@ -28,7 +28,7 @@
     "faulty_node": "sources[].causal_component in the bound transfer artifact",
     "pair": "the Raw and Graph runs with the same model, case, and repetition",
     "population": "Raw and Graph runs on cases whose causal_scope is infrastructure_node",
-    "retrieved_faulty_node_metrics": "at least one successful call whose input names a metric matching `node_(?:cpu|memory|disk)_usage_rate|node_(?:not_)?ready_status|node_pod_running|cluster_failed_node` and whose result carries a measured value (a float, or a numeric PromQL value) for the faulty node: in a row that names the node as a whole token, or in a result whose query names the node; results that return only identifiers, timestamps, or row counts do not count",
+    "retrieved_faulty_node_metrics": "at least one successful call whose input names a metric matching `node_(?:cpu|memory|disk)_usage_rate|node_(?:not_)?ready_status|node_pod_running|cluster_failed_node` and whose result carries a measured value (a float, or a numeric PromQL value) for the faulty node: in a row that names the node as a whole token, or, when the result projects no node identifier, in a result whose query names the node; results that return only identifiers, timestamps, or row counts do not count",
     "verification": "each call listed in faulty_node_metric_calls has the same ordinal and result_sha256 as the bound transfer artifact, and the private result it was classified from hashes to that value"
   },
   "license": {

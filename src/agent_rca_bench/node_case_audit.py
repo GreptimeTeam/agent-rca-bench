@@ -30,6 +30,11 @@ NODE_METRIC = re.compile(
 )
 
 
+# RCA100 node metrics identify the node in `entity_name`; PromQL results carry it in
+# the `labels` map.
+NODE_IDENTIFIER_COLUMNS = frozenset({"entity_name", "labels"})
+
+
 def _node_pattern(node: str) -> re.Pattern[str]:
     # `10.0.1.5` must not match inside `10.0.1.55`.
     return re.compile(rf"(?<![\w.]){re.escape(node)}(?![\w.])")
@@ -55,14 +60,21 @@ def _returns_node_values(
 ) -> bool:
     """Whether a result carries a measured value that belongs to the faulty node.
 
-    A value belongs to the node when its row names the node, or when the query
-    selects the node by identifier and so need not project it. Rows that name the
-    node without a value - `SELECT DISTINCT entity_name` - are identifier lookups.
+    A value belongs to the node when its row names the node. Only a result that
+    projects no node identifier falls back to the query: there a filter on the node
+    is what ties the values to it. Rows that name the node without a value -
+    `SELECT DISTINCT entity_name` - are identifier lookups.
     """
     valued = [row for row in rows if any(map(_carries_value, columns, row))]
-    if node.search(json.dumps(query_input, sort_keys=True)) and valued:
+    if any(node.search(json.dumps(row, default=str)) for row in valued):
         return True
-    return any(node.search(json.dumps(row, default=str)) for row in valued)
+    # With the identifier projected, `entity_name IN (faulty, other)` returning only
+    # the other node's rows must not count for the faulty one.
+    return (
+        bool(valued)
+        and NODE_IDENTIFIER_COLUMNS.isdisjoint(columns)
+        and bool(node.search(json.dumps(query_input, sort_keys=True)))
+    )
 
 
 def _run_key(item: Mapping[str, object]) -> tuple[str, str, str, int]:
@@ -194,8 +206,9 @@ def build_audit(
                 "at least one successful call whose input names a metric matching "
                 f"`{NODE_METRIC.pattern}` and whose result carries a measured value (a float, "
                 "or a numeric PromQL value) for the faulty node: in a row that names the node "
-                "as a whole token, or in a result whose query names the node; results that "
-                "return only identifiers, timestamps, or row counts do not count"
+                "as a whole token, or, when the result projects no node identifier, in a "
+                "result whose query names the node; results that return only identifiers, "
+                "timestamps, or row counts do not count"
             ),
             "pair": "the Raw and Graph runs with the same model, case, and repetition",
             "verification": (
